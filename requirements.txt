@@ -1,0 +1,12 @@
+numpy>=1.20
+opencv-python>=4.5
+PyYAML>=5.4
+tqdm>=4.60
+Pillow>=8.0
+
+# 可选：读取带地理参考的 GeoTIFF（强烈建议安装）
+# rasterio>=1.2
+
+# 开发与测试
+pytest>=7.0
+matplotlib>=3.4

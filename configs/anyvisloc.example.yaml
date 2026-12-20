@@ -1,0 +1,65 @@
+# AnyVisLoc 接入示例。所有相对路径都相对于本配置文件所在目录解析。
+#
+# 使用前先运行：
+#   python run.py inspect --root D:/data/AnyVisLoc --depth 3
+# 看清目录、CSV 表头与 EXIF 字段，再按实际情况填写下面的 map / queries。
+
+dataset:
+  name: anyvisloc
+  root: D:/data/AnyVisLoc          # 数据集根目录
+
+  map:
+    # 正射影像。GeoTIFF 且安装了 rasterio 时可自动读取仿射与 CRS；
+    # 否则请提供 resolution + origin，或 .tfw 世界文件。
+    ortho: map/ortho.tif
+    dsm: map/dsm.tif               # 无 DSM 时留空，会自动退化为平地假设
+    dsm_scale: 1.0                 # DSM 以厘米存储时改为 0.01
+    resolution: 0.070              # 论文中航测图平均 0.070 m/px；卫星图为 0.197
+    origin: [500000.0, 4000000.0]  # 参考图左上角的 UTM 坐标 (X, Y)
+    # affine: [0.07, 0.0, 500000.0, 0.0, -0.07, 4000000.0]   # 有完整仿射时用这一行
+
+  queries:
+    manifest: queries.csv          # 由 scripts/make_manifest.py 生成或手工整理
+    image_root: ""                 # 图片相对 manifest 的根目录；留空表示同目录
+    columns:                       # CSV 列名映射（左：程序字段，右：你的表头）
+      name: name
+      image: image
+      fx: fx
+      fy: fy
+      cx: cx
+      cy: cy
+      altitude: altitude
+      gt_x: gt_x
+      gt_y: gt_y
+      yaw: yaw
+
+retrieval:
+  max_dim: 1600                    # 粗检索时参考图最长边；越大越准也越慢
+  scales: [0.85, 0.95, 1.0, 1.05, 1.15]   # 相对“高度先验估计尺度”的倍数
+  top_k: 3
+  min_score: 0.15
+
+matching:
+  method: sift                     # sift | orb
+  max_features: 4000
+  ratio: 0.75
+  ransac_px: 3.0
+  min_inliers: 12
+
+pnp:
+  reproj_px: 4.0
+  iterations: 5000
+  confidence: 0.999
+
+render:                            # render_compare 分支
+  scale: 0.25                      # 渲染分辨率相对查询图的比例
+  passes: 2                        # 高斯-牛顿迭代轮数
+  pos_step: 0.5                    # 平移数值差分步长（米）
+  rot_step_deg: 0.2                # 旋转数值差分步长（度）
+  free_z: false                    # 天底视角下高度与尺度退化，默认锁定 Z
+
+evaluation:
+  thresholds: [1.0, 3.0, 5.0, 10.0, 20.0]
+
+output:
+  dir: outputs/anyvisloc

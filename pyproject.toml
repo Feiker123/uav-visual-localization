@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyvisloc-loc"
+version = "0.1.0"
+description = "Minimal geometric visual localization on 2.5D reference maps (AnyVisLoc-style)"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20",
+    "opencv-python>=4.5",
+    "PyYAML>=5.4",
+    "tqdm>=4.60",
+    "Pillow>=8.0",
+]
+
+[project.optional-dependencies]
+geo = ["rasterio>=1.2"]
+dev = ["pytest>=7.0", "matplotlib>=3.4"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
