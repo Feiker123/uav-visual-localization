@@ -196,8 +196,8 @@ CPU 单机、无学习特征，参考图 0.32 m/px、DSM 1.98 m，俯仰 0–57.
 cos(pitch) 俯仰项（合成实测最优乘子 ≈ cosβ），但大俯仰下的高阶透视形变无法用相似
 变换表达，检索的 NCC 失去区分度（正确 0.52 vs 错误 0.51），仍是主要误差来源。
 
-完整图表与对比见 `outputs/Scene_01_aerial_v3/`（`metrics.xlsx`、`accuracy_curve.png`、
-`pitch_breakdown.png`、`error_vs_pitch.png`、`compare_a5.png`）。
+完整图表与对比见 [`results/Scene_01_aerial_v3/`](results/Scene_01_aerial_v3/)（`metrics.csv`、
+`accuracy_curve.png`、`pitch_breakdown.png`、`error_vs_pitch.png`、`compare_a5.png`）。
 
 ```bash
 python scripts/analyze_scene.py --results outputs/Scene_01_aerial_v3/results.csv \

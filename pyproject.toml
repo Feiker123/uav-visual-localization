@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "anyvisloc-loc"
+name = "uav-visual-localization"
 version = "0.1.0"
 description = "Minimal geometric visual localization on 2.5D reference maps (AnyVisLoc-style)"
 readme = "README.md"

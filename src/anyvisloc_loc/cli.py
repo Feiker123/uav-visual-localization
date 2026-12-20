@@ -146,7 +146,7 @@ def cmd_evaluate(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="anyvisloc-loc", description="基于 2.5D 参考图的简单视觉定位")
+    parser = argparse.ArgumentParser(prog="uav-visual-localization", description="基于 2.5D 参考图的简单视觉定位")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("inspect", help="探测数据集目录、CSV 表头与 EXIF 字段")
